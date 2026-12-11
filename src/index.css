@@ -1,0 +1,131 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+    --color-brand-dark: #0F0D0D;
+    --color-brand-primary: #FF3C00;
+    --color-brand-secondary: #DDD5C7;
+    --color-brand-accent: #FF3C00;
+    --color-brand-light: #DDD5C7;
+
+    --font-sans: 'Inter', sans-serif;
+    --font-heading: 'Space Grotesk', sans-serif;
+
+    --animate-blob: blob 7s infinite;
+    --animate-fade-in: fadeIn 0.5s ease-out forwards;
+    --animate-slide-up: slideUp 0.5s ease-out forwards;
+    --animate-marquee: marquee 25s linear infinite;
+
+    @keyframes blob {
+        0% {
+            transform: translate(0px, 0px) scale(1);
+        }
+
+        33% {
+            transform: translate(30px, -50px) scale(1.1);
+        }
+
+        66% {
+            transform: translate(-20px, 20px) scale(0.9);
+        }
+
+        100% {
+            transform: translate(0px, 0px) scale(1);
+        }
+    }
+
+    @keyframes fadeIn {
+        0% {
+            opacity: 0;
+        }
+
+        100% {
+            opacity: 1;
+        }
+    }
+
+    @keyframes slideUp {
+        0% {
+            transform: translateY(20px);
+            opacity: 0;
+        }
+
+        100% {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+
+    @keyframes marquee {
+        0% {
+            transform: translateX(0);
+        }
+
+        100% {
+            transform: translateX(-100%);
+        }
+    }
+}
+
+:root {
+    --color-bg: var(--color-brand-secondary);
+    --color-text: var(--color-brand-dark);
+    --color-accent: var(--color-brand-primary);
+}
+
+body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    cursor: default;
+}
+
+::selection {
+    background-color: var(--color-accent);
+    color: #fff;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-heading);
+    font-weight: 500;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--color-brand-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--color-brand-primary);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-brand-dark);
+}
+
+/* Utilities */
+.text-huge {
+    font-size: clamp(3rem, 10vw, 12rem);
+    line-height: 0.85;
+    letter-spacing: -0.04em;
+}
+
+.text-balance {
+    text-wrap: balance;
+}
+
+.stroke-text {
+    -webkit-text-stroke: 1px var(--color-brand-dark);
+    color: transparent;
+}
